@@ -1,0 +1,135 @@
+body {
+    font-family: Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: #333;
+}
+
+.container {
+    text-align: center;
+    max-width: 400px;
+    width: 90%;
+    padding: 20px;
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+h1 {
+    margin-bottom: 20px;
+    font-size: 2em;
+}
+
+.board {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(3, 1fr);
+    gap: 5px;
+    max-width: 300px;
+    margin: 0 auto 20px;
+    aspect-ratio: 1;
+    position: relative; /* For absolute positioning of win-line */
+}
+
+.cell {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 2em;
+    font-weight: bold;
+    background-color: #fff;
+    border: 2px solid #333;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.1s;
+    border-radius: 5px;
+}
+
+.cell:hover {
+    background-color: #e0e0e0;
+    transform: scale(1.05);
+}
+
+.cell.x::after {
+    content: 'X';
+    color: #ff5722;
+}
+
+.cell.o::after {
+    content: 'O';
+    color: #2196f3;
+}
+
+.restart-button {
+    padding: 10px 20px;
+    font-size: 1em;
+    background-color: #4caf50;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-bottom: 10px;
+    transition: background-color 0.3s;
+}
+
+.restart-button:hover {
+    background-color: #45a049;
+}
+
+.status {
+    font-size: 1.2em;
+    margin-top: 10px;
+}
+
+.cell.winning.x::after,
+.cell.winning.o::after {
+    animation: symbolFade 1s ease-in-out;
+}
+
+@keyframes symbolFade {
+    from {
+        opacity: 0;
+        transform: scale(0.8);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.win-line {
+    position: absolute;
+    background-color: red;
+    height: 5px;
+    width: 0;
+    transform-origin: 0 0;
+    opacity: 0;
+    transition: opacity 0.5s;
+    z-index: 1;
+}
+
+@media (max-width: 600px) {
+    .container {
+        padding: 15px;
+    }
+
+    h1 {
+        font-size: 1.5em;
+    }
+
+    .board {
+        max-width: 250px;
+    }
+
+    .cell {
+        font-size: 1.5em;
+    }
+
+    .restart-button {
+        padding: 8px 16px;
+        font-size: 0.9em;
+    }
+}
